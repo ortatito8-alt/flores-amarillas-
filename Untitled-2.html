@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Ramo de Lirios y Crisantemos</title>
+  <style>
+    body {
+      background: black;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      flex-direction: column;
+    }
+    canvas {
+      background: #000;
+      border-radius: 12px;
+      box-shadow: 0 0 20px yellow;
+    }
+    h2 {
+      color: yellow;
+      font-family: Arial, sans-serif;
+    }
+    iframe {
+      margin-top: 20px;
+      border-radius: 12px;
+      box-shadow: 0 0 15px yellow;
+    }
+  </style>
+</head>
+<body>
+  <h2>💐 Un ramo de lirios y crisantemos para ti 💐</h2>
+  <canvas id="ramo" width="400" height="400"></canvas>
+
+  <!-- Canción de YouTube incrustada -->
+  <iframe width="300" height="200" 
+    src="https://www.youtube.com/embed/qmtLI2RoZJo?autoplay=1&loop=1&playlist=qmtLI2RoZJo" 
+    title="Canción de Ramo" 
+    frameborder="0" 
+    allow="autoplay; encrypted-media" 
+    allowfullscreen>
+  </iframe>
+
+  <script>
+    const ctx = document.getElementById("ramo").getContext("2d");
+
+    // Función para dibujar tallo
+    function tallo(x, y1, y2) {
+      ctx.beginPath();
+      ctx.moveTo(x, y1);
+      ctx.lineTo(x, y2);
+      ctx.strokeStyle = "green";
+      ctx.lineWidth = 4;
+      ctx.stroke();
+    }
+
+    // Lirio (blanco con centro amarillo)
+    function lirio(x, y) {
+      ctx.fillStyle = "white";
+      for (let i = 0; i < 6; i++) {
+        ctx.beginPath();
+        ctx.ellipse(x, y, 20, 40, (i * Math.PI) / 3, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.beginPath();
+      ctx.arc(x, y, 8, 0, Math.PI * 2);
+      ctx.fillStyle = "yellow";
+      ctx.fill();
+    }
+
+    // Crisantemo (rosado con centro amarillo)
+    function crisantemo(x, y) {
+      ctx.fillStyle = "pink";
+      for (let i = 0; i < 20; i++) {
+        ctx.beginPath();
+        ctx.ellipse(x, y, 25, 10, (i * Math.PI) / 10, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.beginPath();
+      ctx.arc(x, y, 12, 0, Math.PI * 2);
+      ctx.fillStyle = "yellow";
+      ctx.fill();
+    }
+
+    // Dibujar tallos
+    tallo(150, 400, 250);
+    tallo(200, 400, 220);
+    tallo(250, 400, 240);
+    tallo(180, 400, 260);
+    tallo(220, 400, 270);
+
+    // Colocar flores
+    lirio(150, 240);
+    lirio(200, 210);
+    crisantemo(250, 230);
+    crisantemo(180, 260);
+    crisantemo(220, 270);
+
+    // Lazo 🎀
+    ctx.beginPath();
+    ctx.arc(200, 380, 20, 0, Math.PI, true);
+    ctx.strokeStyle = "red";
+    ctx.lineWidth = 3;
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.moveTo(180, 380);
+    ctx.lineTo(220, 380);
+    ctx.strokeStyle = "red";
+    ctx.lineWidth = 3;
+    ctx.stroke();
+  </script>
+</body>
+</html>
